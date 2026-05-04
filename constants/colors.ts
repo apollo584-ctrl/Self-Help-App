@@ -1,0 +1,17 @@
+export const Colors = {
+  teal: "#2A9D8F",
+  tealLight: "#D4F1EE",
+  purple: "#6B4FA0",
+  purpleLight: "#EDE7F6",
+  warm: "#F4A261",
+  warmLight: "#FFF3E0",
+  navy: "#264653",
+  navyLight: "#D0E4EE",
+  grayDark: "#2D2D2D",
+  grayMed: "#555555",
+  grayLight: "#F5F5F5",
+  mist: "#F8FBFA",
+  ink: "#162A2F",
+  white: "#FFFFFF",
+  black: "#000000",
+} as const;

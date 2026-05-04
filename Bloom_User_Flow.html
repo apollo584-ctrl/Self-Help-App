@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloom — User Flow Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #F0FAF9;
+    color: #2D2D2D;
+    padding: 30px 20px 60px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  header .logo {
+    font-size: 42px;
+    font-weight: 900;
+    color: #2A9D8F;
+    letter-spacing: 4px;
+  }
+
+  header .subtitle {
+    font-size: 15px;
+    color: #6B7280;
+    margin-top: 6px;
+  }
+
+  header .tagline {
+    font-size: 18px;
+    color: #6B4FA0;
+    font-style: italic;
+    margin-top: 4px;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: #2D2D2D;
+    margin: 50px 0 24px;
+    position: relative;
+  }
+
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: #2A9D8F;
+    margin: 10px auto 0;
+    border-radius: 2px;
+  }
+
+  /* ======= ONBOARDING FLOW ======= */
+  .flow-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .flow-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .flow-item .screen-box {
+    background: white;
+    border: 2px solid #2A9D8F;
+    border-radius: 14px;
+    padding: 18px 14px 14px;
+    width: 150px;
+    min-height: 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    box-shadow: 0 3px 10px rgba(42,157,143,0.12);
+    position: relative;
+  }
+
+  .flow-item .screen-box .step-badge {
+    position: absolute;
+    top: -12px;
+    background: #2A9D8F;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .flow-item .screen-box .emoji {
+    font-size: 26px;
+    margin-bottom: 8px;
+  }
+
+  .flow-item .screen-box .label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #2D2D2D;
+    line-height: 1.3;
+  }
+
+  .flow-item .screen-box .desc {
+    font-size: 11px;
+    color: #6B7280;
+    margin-top: 6px;
+    line-height: 1.35;
+  }
+
+  .arrow {
+    display: flex;
+    align-items: center;
+    padding: 0 6px;
+    margin-top: 52px;
+    color: #2A9D8F;
+    font-size: 22px;
+  }
+
+  /* ======= DAILY LOOP ======= */
+  .daily-loop {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .time-block {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 18px;
+  }
+
+  .time-label {
+    background: #2A9D8F;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 8px 12px;
+    min-width: 110px;
+    text-align: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .time-label.evening { background: #6B4FA0; }
+  .time-label.crisis { background: #F4A261; }
+  .time-label.weekly { background: #264653; }
+
+  .steps-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .step-chip {
+    background: white;
+    border: 1.5px solid #D1FAF5;
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #2D2D2D;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+
+  .step-chip.evening { border-color: #E9DEFF; }
+  .step-chip.crisis { border-color: #FFE4CC; }
+  .step-chip.weekly { border-color: #D0E4EE; }
+
+  .mini-arrow {
+    color: #AAAAAA;
+    font-size: 16px;
+    padding: 0 6px;
+  }
+
+  /* ======= SCREEN MAP ======= */
+  .screen-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .screen-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px 16px 16px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+    border-top: 5px solid #2A9D8F;
+    text-align: center;
+  }
+
+  .screen-card.purple { border-top-color: #6B4FA0; }
+  .screen-card.orange { border-top-color: #F4A261; }
+  .screen-card.dark { border-top-color: #264653; }
+
+  .screen-card .s-emoji { font-size: 30px; margin-bottom: 10px; }
+  .screen-card .s-name { font-size: 14px; font-weight: 700; color: #2D2D2D; margin-bottom: 8px; }
+
+  .screen-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .screen-card ul li {
+    font-size: 11.5px;
+    color: #6B7280;
+    padding: 3px 0;
+    border-bottom: 1px solid #F3F4F6;
+    line-height: 1.3;
+  }
+
+  .screen-card ul li:last-child { border-bottom: none; }
+
+  /* ======= LEGEND ======= */
+  .legend {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin: 30px auto;
+    max-width: 700px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #555;
+  }
+
+  .legend-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: #AAAAAA;
+    margin-top: 50px;
+  }
+
+  .section-note {
+    text-align: center;
+    font-size: 13px;
+    color: #6B7280;
+    margin-bottom: 28px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Decision diamond */
+  .decision {
+    background: #FFF8F0;
+    border: 2px dashed #F4A261;
+    transform: rotate(45deg);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 8px;
+    flex-shrink: 0;
+    margin-top: 25px;
+  }
+
+  .decision-inner {
+    transform: rotate(-45deg);
+    font-size: 11px;
+    font-weight: 700;
+    color: #F4A261;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🌱 BLOOM</div>
+  <div class="tagline">"Grow through what you go through."</div>
+  <div class="subtitle">User Flow Diagram &nbsp;·&nbsp; Product Brief v1.0 &nbsp;·&nbsp; April 2026</div>
+</header>
+
+<!-- =========================================
+     SECTION 1: ONBOARDING
+     ========================================= -->
+<div class="section-title">Onboarding Flow — First Launch</div>
+<p class="section-note">New users go through a gentle 3-minute onboarding. No walls of text, no lengthy forms — just enough to personalize the experience.</p>
+
+<div class="flow-row">
+
+  <div class="flow-item">
+    <div class="screen-box">
+      <div class="step-badge">1</div>
+      <div class="emoji">🌱</div>
+      <div class="label">Welcome Screen</div>
+      <div class="desc">App name, tagline, get started CTA</div>
+    </div>
+  </div>
+  <div class="arrow">→</div>
+
+  <div class="flow-item">
+    <div class="screen-box">
+      <div class="step-badge">2</div>
+      <div class="emoji">🎯</div>
+      <div class="label">Choose Your Focus</div>
+      <div class="desc">3 questions: goals, time of day, name</div>
+    </div>
+  </div>
+  <div class="arrow">→</div>
+
+  <div class="flow-item">
+    <div class="screen-box">
+      <div class="step-badge">3</div>
+      <div class="emoji">🗓️</div>
+      <div class="label">Build Routine</div>
+      <div class="desc">Choose morning / evening steps (defaults provided)</div>
+    </div>
+  </div>
+  <div class="arrow">→</div>
+
+  <div class="flow-item">
+    <div class="screen-box">
+      <div class="step-badge">4</div>
+      <div class="emoji">😊</div>
+      <div class="label">First Mood Check-in</div>
+      <div class="desc">Establish emotional baseline</div>
+    </div>
+  </div>
+  <div class="arrow">→</div>
+
+  <div class="flow-item">
+    <div class="screen-box" style="border-color:#6B4FA0; background: #FAF7FF;">
+      <div class="step-badge" style="background:#6B4FA0;">✓</div>
+      <div class="emoji">🏠</div>
+      <div class="label">Home Screen</div>
+      <div class="desc">Fully active — all features unlocked</div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- =========================================
+     SECTION 2: DAILY LOOP
+     ========================================= -->
+<div class="section-title">Daily User Journey</div>
+<p class="section-note">Bloom is built around a gentle daily loop. Sessions are short by design — the goal is 2–8 minutes total per day.</p>
+
+<div class="daily-loop">
+
+  <div class="time-block">
+    <div class="time-label">☀️ Morning<br><small style="font-weight:400;">~2 min</small></div>
+    <div class="steps-row">
+      <div class="step-chip">Open App</div>
+      <div class="mini-arrow">→</div>
+      <div class="step-chip">Morning Routine Card</div>
+      <div class="mini-arrow">→</div>
+      <div class="step-chip">Set Daily Intention</div>
+      <div class="mini-arrow">→</div>
+      <div class="step-chip">Gratitude Entry (optional)</div>
+      <div class="mini-arrow">→</div>
+      <div class="step-chip" style="border-color:#2A9D8F; color:#2A9D8F; font-weight:700;">✓ Done</div>
+    </div>
+  </div>
+
+  <div class="time-block">
+    <div class="time-label">🌤️ Midday<br><small style="font-weight:400;">~30 sec</small></div>
+    <div class="steps-row">
+      <div class="step-chip">Notification Reminder</div>
+      <div class="mini-arrow">→</div>
+      <div class="step-chip">Mood Check-In</div>
+      <div class="mini-arrow">→</div>
+      <div class="step-chip">One-Tap Emoji Log</div>
+      <div class="mini-arrow">→</div>
+      <div class="step-chip">Optional Note</div>
+      <div class="mini-arrow">→</div>
+      <div class="step-chip" style="border-color:#2A9D8F; color:#2A9D8F; font-weight:700;">✓ Done</div>
+    </div>
+  </div>
+
+  <div class="time-block">
+    <div class="time-label crisis">⚡ Stressful<br>Moment</div>
+    <div class="steps-row">
+      <div class="step-chip crisis">Breathing Button (Home)</div>
+      <div class="mini-arrow">→</div>
+      <div class="step-chip crisis">Choose Exercise</div>
+      <div class="mini-arrow">→</div>
+      <div class="step-chip crisis">Guided Animation</div>
+      <div class="mini-arrow">→</div>
+      <div class="step-chip crisis">60-Second Reset</div>
+      <div class="mini-arrow">→</div>
+      <div class="step-chip" style="border-color:#F4A261; color:#F4A261; font-weight:700;">✓ Calmer</div>
+    </div>
+  </div>
+
+  <div class="time-block">
+    <div class="time-label evening">🌙 Evening<br><small style="font-weight:400;">~5 min</small></div>
+    <div class="steps-row">
+      <div class="step-chip evening">Wind-Down Card</div>
+      <div class="mini-arrow">→</div>
+      <div class="step-chip evening">Reflection Prompt</div>
+      <div class="mini-arrow">→</div>
+      <div class="step-chip evening">Evening Mood Log</div>
+      <div class="mini-arrow">→</div>
+      <div class="step-chip evening">Tomorrow's Intention</div>
+      <div class="mini-arrow">→</div>
+      <div class="step-chip" style="border-color:#6B4FA0; color:#6B4FA0; font-weight:700;">✓ Rest</div>
+    </div>
+  </div>
+
+  <div class="time-block">
+    <div class="time-label weekly">📊 Weekly<br><small style="font-weight:400;">Sunday</small></div>
+    <div class="steps-row">
+      <div class="step-chip weekly">Weekly Summary Notif</div>
+      <div class="mini-arrow">→</div>
+      <div class="step-chip weekly">View Mood Trends</div>
+      <div class="mini-arrow">→</div>
+      <div class="step-chip weekly">Browse Gratitude Library</div>
+      <div class="mini-arrow">→</div>
+      <div class="step-chip weekly">"On This Day" Memory</div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- =========================================
+     SECTION 3: SCREEN MAP
+     ========================================= -->
+<div class="section-title">App Screen Map</div>
+<p class="section-note">Six core screens cover everything a user needs. Navigation is a simple bottom tab bar — no buried menus, no confusion.</p>
+
+<div class="screen-grid">
+
+  <div class="screen-card">
+    <div class="s-emoji">🏠</div>
+    <div class="s-name">Home</div>
+    <ul>
+      <li>Daily card (routine + mood)</li>
+      <li>Gratitude quick-add</li>
+      <li>Breathing button (1-tap)</li>
+      <li>Streak display</li>
+      <li>Encouraging message</li>
+    </ul>
+  </div>
+
+  <div class="screen-card orange">
+    <div class="s-emoji">😊</div>
+    <div class="s-name">Mood</div>
+    <ul>
+      <li>Emoji scale (5 levels)</li>
+      <li>Optional journal note</li>
+      <li>Today's prompt</li>
+      <li>7 / 30 / 90-day chart</li>
+      <li>Past entries list</li>
+    </ul>
+  </div>
+
+  <div class="screen-card">
+    <div class="s-emoji">🌬️</div>
+    <div class="s-name">Breathe</div>
+    <ul>
+      <li>4-7-8 breathing</li>
+      <li>Box breathing</li>
+      <li>5-4-3-2-1 grounding</li>
+      <li>60-second reset</li>
+      <li>Animated visual timer</li>
+    </ul>
+  </div>
+
+  <div class="screen-card purple">
+    <div class="s-emoji">🗓️</div>
+    <div class="s-name">Routine</div>
+    <ul>
+      <li>Morning routine card</li>
+      <li>Evening routine card</li>
+      <li>Checkable steps</li>
+      <li>Custom step editor</li>
+      <li>Completion streak</li>
+    </ul>
+  </div>
+
+  <div class="screen-card">
+    <div class="s-emoji">✨</div>
+    <div class="s-name">Gratitude</div>
+    <ul>
+      <li>Daily 3-item entry</li>
+      <li>Gratitude Library</li>
+      <li>"On This Day" memory</li>
+      <li>Search past entries</li>
+      <li>Thought reframing</li>
+    </ul>
+  </div>
+
+  <div class="screen-card dark">
+    <div class="s-emoji">👤</div>
+    <div class="s-name">Profile</div>
+    <ul>
+      <li>Streak + stats</li>
+      <li>Notification settings</li>
+      <li>Routine preferences</li>
+      <li>Premium upgrade</li>
+      <li>Export journal data</li>
+    </ul>
+  </div>
+
+</div>
+
+
+<!-- =========================================
+     LEGEND
+     ========================================= -->
+<div class="legend">
+  <div class="legend-item">
+    <div class="legend-dot" style="background:#2A9D8F;"></div>
+    Morning / Core Flow
+  </div>
+  <div class="legend-item">
+    <div class="legend-dot" style="background:#6B4FA0;"></div>
+    Evening / Reflection
+  </div>
+  <div class="legend-item">
+    <div class="legend-dot" style="background:#F4A261;"></div>
+    Crisis / In-the-Moment
+  </div>
+  <div class="legend-item">
+    <div class="legend-dot" style="background:#264653;"></div>
+    Weekly Review
+  </div>
+</div>
+
+<footer>
+  BLOOM — Product Brief v1.0 &nbsp;·&nbsp; April 2026 &nbsp;·&nbsp; Prepared for Greg
+</footer>
+
+</body>
+</html>
