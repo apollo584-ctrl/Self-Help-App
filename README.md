@@ -16,6 +16,17 @@ That starts Expo Web on:
 http://localhost:8092
 ```
 
+## Open Mobile Mockups
+
+Clickable prototype mockups are available without starting Expo:
+
+```text
+mockups\ios\index.html
+mockups\android\index.html
+```
+
+These are separate iOS and Android visual mockups for reviewing the phone experience before native build setup.
+
 ## Host As A Free Web App
 
 To build Bloom for a real public web host like Netlify Free, use:

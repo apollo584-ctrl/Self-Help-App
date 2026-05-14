@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bloom iOS Mockup</title>
+    <style>
+      :root {
+        --teal: #2a9d8f;
+        --teal-light: #d4f1ee;
+        --purple: #6b4fa0;
+        --purple-light: #ede7f6;
+        --warm: #f4a261;
+        --warm-light: #fff3e0;
+        --navy: #264653;
+        --gray-dark: #2d2d2d;
+        --gray-med: #555555;
+        --gray-light: #f5f5f5;
+        --white: #ffffff;
+        --shadow: 0 24px 70px rgba(38, 70, 83, 0.22);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(circle at 20% 10%, rgba(42, 157, 143, 0.22), transparent 28rem),
+          linear-gradient(135deg, #eef8f6 0%, #f9f3ea 52%, #f2eff8 100%);
+        color: var(--gray-dark);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      .phone {
+        width: min(390px, calc(100vw - 24px));
+        height: min(844px, calc(100vh - 24px));
+        min-height: 700px;
+        border: 12px solid #121212;
+        border-radius: 52px;
+        background: var(--white);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .screen {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        background: #fbfcfb;
+      }
+
+      .status {
+        height: 44px;
+        padding: 13px 26px 0;
+        display: flex;
+        justify-content: space-between;
+        color: #111111;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .notch {
+        position: absolute;
+        left: 50%;
+        top: 10px;
+        width: 118px;
+        height: 32px;
+        transform: translateX(-50%);
+        border-radius: 0 0 18px 18px;
+        background: #121212;
+        z-index: 3;
+      }
+
+      header {
+        padding: 10px 22px 14px;
+      }
+
+      .top-row,
+      .card-row,
+      .tabbar,
+      .mood-row,
+      .stat-row,
+      .exercise-card {
+        display: flex;
+        align-items: center;
+      }
+
+      .top-row {
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        color: var(--navy);
+        font-size: 28px;
+        line-height: 1.05;
+        letter-spacing: 0;
+      }
+
+      .subtle {
+        color: var(--gray-med);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .profile {
+        width: 44px;
+        height: 44px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--navy);
+        color: var(--white);
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      main {
+        flex: 1;
+        overflow: auto;
+        padding: 0 18px 96px;
+        scrollbar-width: none;
+      }
+
+      main::-webkit-scrollbar {
+        display: none;
+      }
+
+      .view {
+        display: none;
+        animation: rise 180ms ease-out;
+      }
+
+      .view.active {
+        display: block;
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero {
+        padding: 20px;
+        border-radius: 28px;
+        color: var(--white);
+        background: linear-gradient(145deg, var(--navy), #1d3943);
+        box-shadow: 0 18px 38px rgba(38, 70, 83, 0.2);
+      }
+
+      .hero h2 {
+        margin: 6px 0 8px;
+        font-size: 25px;
+        line-height: 1.1;
+        letter-spacing: 0;
+      }
+
+      .hero .subtle {
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        min-height: 30px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.16);
+        color: inherit;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .card {
+        margin-top: 14px;
+        padding: 16px;
+        border: 1px solid rgba(38, 70, 83, 0.08);
+        border-radius: 24px;
+        background: var(--white);
+        box-shadow: 0 12px 28px rgba(38, 70, 83, 0.08);
+      }
+
+      .card h3 {
+        color: var(--navy);
+        font-size: 18px;
+        line-height: 1.2;
+        letter-spacing: 0;
+      }
+
+      .card-row {
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 32px;
+        padding: 7px 11px;
+        border-radius: 999px;
+        background: var(--teal-light);
+        color: var(--navy);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .button {
+        width: 100%;
+        min-height: 48px;
+        border: 0;
+        border-radius: 16px;
+        background: var(--warm);
+        color: #2b2118;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .button.secondary {
+        background: var(--teal);
+        color: var(--white);
+      }
+
+      .mood-row {
+        justify-content: space-between;
+        gap: 6px;
+        margin-top: 12px;
+      }
+
+      .mood {
+        width: 54px;
+        min-height: 58px;
+        border: 1px solid rgba(38, 70, 83, 0.08);
+        border-radius: 18px;
+        background: var(--gray-light);
+        font-size: 25px;
+        cursor: pointer;
+      }
+
+      .mood.selected {
+        background: var(--teal-light);
+        border-color: var(--teal);
+        transform: translateY(-2px);
+      }
+
+      .input-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        min-height: 46px;
+        border: 1px solid rgba(38, 70, 83, 0.12);
+        border-radius: 16px;
+        padding: 0 13px;
+        background: #ffffff;
+        color: var(--gray-dark);
+        font: inherit;
+      }
+
+      textarea {
+        min-height: 88px;
+        padding-top: 12px;
+        resize: none;
+      }
+
+      .send {
+        width: 48px;
+        min-width: 48px;
+        border: 0;
+        border-radius: 16px;
+        background: var(--navy);
+        color: var(--white);
+        font-size: 18px;
+        cursor: pointer;
+      }
+
+      .segment {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        margin: 14px 0;
+        padding: 4px;
+        border-radius: 16px;
+        background: var(--gray-light);
+      }
+
+      .segment button {
+        min-height: 34px;
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+        color: var(--gray-med);
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .segment button.active {
+        background: var(--white);
+        color: var(--navy);
+        box-shadow: 0 4px 12px rgba(38, 70, 83, 0.08);
+      }
+
+      .chart {
+        height: 132px;
+        display: flex;
+        align-items: flex-end;
+        gap: 8px;
+        padding: 14px;
+        border-radius: 20px;
+        background: linear-gradient(180deg, #ffffff, #f4faf8);
+      }
+
+      .bar {
+        flex: 1;
+        min-height: 24px;
+        border-radius: 999px 999px 8px 8px;
+        background: var(--teal);
+      }
+
+      .exercise-card {
+        justify-content: space-between;
+        gap: 14px;
+        min-height: 82px;
+      }
+
+      .icon {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        background: var(--purple-light);
+        color: var(--purple);
+        font-weight: 900;
+      }
+
+      .breath-circle {
+        width: 196px;
+        height: 196px;
+        display: grid;
+        place-items: center;
+        margin: 24px auto 16px;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--teal-light), var(--teal));
+        color: var(--navy);
+        animation: breathe 5.6s ease-in-out infinite;
+      }
+
+      @keyframes breathe {
+        0%,
+        100% {
+          transform: scale(0.82);
+        }
+        50% {
+          transform: scale(1);
+        }
+      }
+
+      .routine-step {
+        display: grid;
+        grid-template-columns: 30px 1fr auto;
+        gap: 10px;
+        align-items: center;
+        min-height: 48px;
+        border-bottom: 1px solid rgba(38, 70, 83, 0.08);
+      }
+
+      .routine-step:last-child {
+        border-bottom: 0;
+      }
+
+      .check {
+        width: 26px;
+        height: 26px;
+        border-radius: 999px;
+        background: var(--teal);
+        color: var(--white);
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+      }
+
+      .stat-row {
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .stat {
+        flex: 1;
+        padding: 12px;
+        border-radius: 18px;
+        background: var(--gray-light);
+      }
+
+      .stat strong {
+        display: block;
+        color: var(--navy);
+        font-size: 20px;
+      }
+
+      .tabbar {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        height: 72px;
+        justify-content: space-around;
+        padding: 8px;
+        border: 1px solid rgba(38, 70, 83, 0.08);
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.94);
+        box-shadow: 0 14px 32px rgba(38, 70, 83, 0.16);
+        backdrop-filter: blur(20px);
+      }
+
+      .tab {
+        width: 56px;
+        height: 54px;
+        border: 0;
+        border-radius: 18px;
+        background: transparent;
+        color: var(--gray-med);
+        font-size: 10px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .tab span {
+        display: block;
+        font-size: 19px;
+        margin-bottom: 3px;
+      }
+
+      .tab.active {
+        background: var(--teal-light);
+        color: var(--navy);
+      }
+
+      @media (max-height: 760px) {
+        .phone {
+          min-height: 620px;
+        }
+
+        .hero {
+          padding: 16px;
+        }
+
+        .breath-circle {
+          width: 164px;
+          height: 164px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="phone" aria-label="Bloom iOS app mockup">
+      <div class="notch" aria-hidden="true"></div>
+      <div class="screen">
+        <div class="status" aria-hidden="true"><span>9:41</span><span>5G 100%</span></div>
+        <header>
+          <div class="top-row">
+            <div>
+              <p class="subtle" id="ios-kicker">Bloom for iOS</p>
+              <h1 id="ios-title">Good morning, Greg</h1>
+            </div>
+            <button class="profile" type="button" data-nav="profile" aria-label="Open profile">G</button>
+          </div>
+        </header>
+        <main>
+          <section class="view active" data-view="home">
+            <div class="hero">
+              <span class="badge">3-day streak</span>
+              <h2>Grow through what you go through.</h2>
+              <p class="subtle">A small check-in now can make the day easier to understand later.</p>
+            </div>
+            <div class="card">
+              <div class="card-row">
+                <div>
+                  <h3>Morning routine</h3>
+                  <p class="subtle">2 of 3 steps complete</p>
+                </div>
+                <span class="pill">12 min</span>
+              </div>
+              <div class="routine-step"><span class="check">✓</span><span>Set one intention</span><span class="subtle">1m</span></div>
+              <div class="routine-step"><span class="check">✓</span><span>Write gratitude</span><span class="subtle">3m</span></div>
+              <div class="routine-step"><span class="check"> </span><span>Box breathing</span><span class="subtle">4m</span></div>
+            </div>
+            <div class="card">
+              <h3>Quick mood</h3>
+              <div class="mood-row" data-moods>
+                <button class="mood" type="button" aria-label="Very low mood">😔</button>
+                <button class="mood" type="button" aria-label="Low mood">😟</button>
+                <button class="mood selected" type="button" aria-label="Neutral mood">😐</button>
+                <button class="mood" type="button" aria-label="Good mood">🙂</button>
+                <button class="mood" type="button" aria-label="Great mood">😄</button>
+              </div>
+            </div>
+            <div class="card">
+              <h3>One thing I appreciate</h3>
+              <div class="input-row">
+                <input id="ios-gratitude" type="text" aria-label="Gratitude note" placeholder="A quiet start" />
+                <button class="send" type="button" data-save-gratitude aria-label="Save gratitude">+</button>
+              </div>
+              <p class="subtle" data-gratitude-message>Saved entries stay on this device in the real app.</p>
+            </div>
+          </section>
+
+          <section class="view" data-view="mood">
+            <div class="card">
+              <h3>How are you feeling?</h3>
+              <p class="subtle">Choose the closest match. You can change your mind.</p>
+              <div class="mood-row" data-moods>
+                <button class="mood" type="button" aria-label="Very low mood">😔</button>
+                <button class="mood" type="button" aria-label="Low mood">😟</button>
+                <button class="mood" type="button" aria-label="Neutral mood">😐</button>
+                <button class="mood selected" type="button" aria-label="Good mood">🙂</button>
+                <button class="mood" type="button" aria-label="Great mood">😄</button>
+              </div>
+              <textarea aria-label="Mood note" placeholder="What is behind that feeling?"></textarea>
+              <button class="button secondary" type="button">Save check-in</button>
+            </div>
+            <div class="card">
+              <div class="segment" aria-label="Chart range">
+                <button class="active" type="button">7 days</button>
+                <button type="button">30 days</button>
+                <button type="button">90 days</button>
+              </div>
+              <div class="chart" aria-label="Mood trend mock chart">
+                <span class="bar" style="height: 42%"></span>
+                <span class="bar" style="height: 62%"></span>
+                <span class="bar" style="height: 50%"></span>
+                <span class="bar" style="height: 78%"></span>
+                <span class="bar" style="height: 56%"></span>
+                <span class="bar" style="height: 70%"></span>
+                <span class="bar" style="height: 86%"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" data-view="breathe">
+            <div class="card">
+              <h3>Start with breath</h3>
+              <div class="breath-circle"><strong>INHALE<br />4</strong></div>
+              <button class="button secondary" type="button">Start 60-second reset</button>
+            </div>
+            <div class="card exercise-card">
+              <div class="icon">4</div>
+              <div><h3>4-7-8</h3><p class="subtle">Best for: winding down</p></div>
+              <span class="pill">2 min</span>
+            </div>
+            <div class="card exercise-card">
+              <div class="icon">□</div>
+              <div><h3>Box Breathing</h3><p class="subtle">Best for: steady focus</p></div>
+              <span class="pill">4 min</span>
+            </div>
+          </section>
+
+          <section class="view" data-view="gratitude">
+            <div class="card">
+              <h3>Today's gratitude</h3>
+              <input type="text" aria-label="Gratitude item one" placeholder="1. Something small" />
+              <input type="text" aria-label="Gratitude item two" placeholder="2. Someone helpful" />
+              <input type="text" aria-label="Gratitude item three" placeholder="3. A moment to keep" />
+              <button class="button secondary" type="button">Save gratitude</button>
+            </div>
+            <div class="card">
+              <span class="pill">On this day</span>
+              <h3 style="margin-top: 10px">Last year</h3>
+              <p class="subtle">Coffee outside, finishing a hard task, and calling Mom.</p>
+            </div>
+          </section>
+
+          <section class="view" data-view="profile">
+            <div class="card">
+              <h3>Greg</h3>
+              <p class="subtle">All your data lives on your device.</p>
+            </div>
+            <div class="card stat-row">
+              <div class="stat"><strong>12</strong><span class="subtle">Check-ins</span></div>
+              <div class="stat"><strong>3</strong><span class="subtle">Streak</span></div>
+              <div class="stat"><strong>28</strong><span class="subtle">Entries</span></div>
+            </div>
+            <div class="card">
+              <h3>Notifications</h3>
+              <p class="subtle">Morning 8:00 AM · Evening 9:00 PM</p>
+              <button class="button" type="button">Export data</button>
+            </div>
+          </section>
+        </main>
+        <nav class="tabbar" aria-label="Primary navigation">
+          <button class="tab active" type="button" data-nav="home"><span>⌂</span>Home</button>
+          <button class="tab" type="button" data-nav="mood"><span>◉</span>Mood</button>
+          <button class="tab" type="button" data-nav="breathe"><span>◎</span>Breathe</button>
+          <button class="tab" type="button" data-nav="gratitude"><span>✦</span>Thanks</button>
+          <button class="tab" type="button" data-nav="profile"><span>⚙</span>Profile</button>
+        </nav>
+      </div>
+    </div>
+    <script>
+      const title = document.querySelector("#ios-title");
+      const hour = new Date().getHours();
+      title.textContent = hour >= 17 ? "Good evening, Greg" : "Good morning, Greg";
+
+      document.querySelectorAll("[data-nav]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const target = button.dataset.nav;
+          document.querySelectorAll(".view").forEach((view) => {
+            view.classList.toggle("active", view.dataset.view === target);
+          });
+          document.querySelectorAll(".tab").forEach((tab) => {
+            tab.classList.toggle("active", tab.dataset.nav === target);
+          });
+        });
+      });
+
+      document.querySelectorAll("[data-moods]").forEach((row) => {
+        row.querySelectorAll(".mood").forEach((button) => {
+          button.addEventListener("click", () => {
+            row.querySelectorAll(".mood").forEach((mood) => mood.classList.remove("selected"));
+            button.classList.add("selected");
+          });
+        });
+      });
+
+      document.querySelector("[data-save-gratitude]").addEventListener("click", () => {
+        const input = document.querySelector("#ios-gratitude");
+        const message = document.querySelector("[data-gratitude-message]");
+        const value = input.value.trim();
+        message.textContent = value ? `Saved: ${value}` : "Add a few words first.";
+        if (value) {
+          input.value = "";
+        }
+      });
+    </script>
+  </body>
+</html>
+

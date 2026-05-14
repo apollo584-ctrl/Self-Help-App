@@ -540,6 +540,7 @@ Use this section when the owner says: **"pick up where we left off"**.
 ### Current Build State
 
 - A working Expo Router + TypeScript skeleton exists in this workspace.
+- Separate clickable mobile mockups now exist at `mockups/ios/index.html` and `mockups/android/index.html`. These are self-contained HTML prototypes for reviewing iOS-style and Android-style phone experiences without running Expo or creating native builds.
 - Dependencies are installed with `package-lock.json` present.
 - Expo Web has been started successfully after removing the hanging NativeWind Metro wrapper. Latest verified working server is running on `http://localhost:8092`.
 - Hosted web output is wired and verified. `C:\Program Files\nodejs\npx.cmd expo export -p web` succeeds and produces `dist/index.html`; the exported site preview at `http://localhost:4173` returned HTTP 200.
@@ -558,6 +559,7 @@ Use this section when the owner says: **"pick up where we left off"**.
 ```
 
 - The latest verified Expo Web server log includes `Web Bundled` and direct probes returned HTTP 200 for both `/` and the Expo Router web bundle.
+- The mockup file sanity check passed on May 14, 2026: both iOS and Android mockups have valid `<!doctype html>`, five `data-view` screens, navigation controls, button elements, and embedded script. Direct `file://` browser automation was blocked by the in-app browser security policy, so visual inspection should be done by opening the files manually or serving them over a local static server.
 - The onboarding screens have been made mobile-safe for LAN phone testing: they now scroll on narrow viewports and reduce oversized hero text so the primary controls remain reachable.
 - Hosted web export support is implemented for Netlify-style static hosting. `npm run web:export` creates `dist/`, `public/_redirects` is copied into `dist/_redirects`, and `npm run web:preview` serves the exported build locally at `http://localhost:4173`.
 - Netlify GitHub auto-deploy config exists in `netlify.toml`. It runs `npm run web:export`, publishes `dist`, and includes SPA route fallback.
@@ -585,8 +587,9 @@ Use this section when the owner says: **"pick up where we left off"**.
 
 ### Suggested Next Session Order
 
-1. Review the live Netlify deploy after the latest GitHub push and confirm the new Home command center behaves correctly on desktop and phone.
-2. Wire SQLite/Drizzle persistence behind the mood, gratitude, routine, and profile stores.
-3. Revisit chart dependency pinning and replace the placeholder mood chart.
-4. Polish responsive spacing and mobile-specific layout after another browser/device pass.
-5. Add native-device verification for the JSON export location/share behavior.
+1. Review the iOS and Android mockups visually with the owner and decide which platform-specific details should move into the real Expo app.
+2. Review the live Netlify deploy after the latest GitHub push and confirm the new Home command center behaves correctly on desktop and phone.
+3. Wire SQLite/Drizzle persistence behind the mood, gratitude, routine, and profile stores.
+4. Revisit chart dependency pinning and replace the placeholder mood chart.
+5. Polish responsive spacing and mobile-specific layout after another browser/device pass.
+6. Add native-device verification for the JSON export location/share behavior.
