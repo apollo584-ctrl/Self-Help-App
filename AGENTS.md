@@ -561,6 +561,7 @@ Use this section when the owner says: **"pick up where we left off"**.
 - The onboarding screens have been made mobile-safe for LAN phone testing: they now scroll on narrow viewports and reduce oversized hero text so the primary controls remain reachable.
 - Hosted web export support is implemented for Netlify-style static hosting. `npm run web:export` creates `dist/`, `public/_redirects` is copied into `dist/_redirects`, and `npm run web:preview` serves the exported build locally at `http://localhost:4173`.
 - Netlify GitHub auto-deploy config exists in `netlify.toml`. It runs `npm run web:export`, publishes `dist`, and includes SPA route fallback.
+- The Home screen is moving from "website-like dashboard" toward "app-like command center." It now shows today's mood/gratitude/routine status, a next-step CTA, a today activity timeline, and quick-save feedback after mood or gratitude actions.
 
 ### Important Environment Notes
 
@@ -584,8 +585,8 @@ Use this section when the owner says: **"pick up where we left off"**.
 
 ### Suggested Next Session Order
 
-1. Wire SQLite/Drizzle persistence behind the mood, gratitude, routine, and profile stores.
-2. Revisit chart dependency pinning and replace the placeholder mood chart.
-3. Polish responsive spacing and mobile-specific layout after another browser/device pass.
-4. Push the local repository to GitHub, then connect the Netlify project to that GitHub repository for automatic deploys.
+1. Review the live Netlify deploy after the latest GitHub push and confirm the new Home command center behaves correctly on desktop and phone.
+2. Wire SQLite/Drizzle persistence behind the mood, gratitude, routine, and profile stores.
+3. Revisit chart dependency pinning and replace the placeholder mood chart.
+4. Polish responsive spacing and mobile-specific layout after another browser/device pass.
 5. Add native-device verification for the JSON export location/share behavior.
