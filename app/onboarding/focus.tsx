@@ -1,7 +1,7 @@
 import { router } from "expo-router";
 import { Heart, ListChecks, Smile, Wind } from "lucide-react-native";
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 
 import { Button } from "@/components/ui/Button";
 import { Colors } from "@/constants/colors";
@@ -10,13 +10,15 @@ import { UI_TEXT } from "@/constants/content";
 /** Renders the onboarding focus selection step. */
 export default function FocusScreen(): JSX.Element {
   const [selectedFocus, setSelectedFocus] = useState<string>(UI_TEXT.onboarding.focusOptions[0]);
+  const { width } = useWindowDimensions();
+  const isNarrow = width < 520;
 
   return (
-    <View style={styles.screen}>
-      <View style={styles.panel}>
+    <ScrollView style={styles.screen} contentContainerStyle={styles.screenContent}>
+      <View style={[styles.panel, isNarrow ? styles.panelNarrow : null]}>
         <Text style={styles.kicker}>{UI_TEXT.appName}</Text>
-        <Text style={styles.title}>{UI_TEXT.onboarding.focusTitle}</Text>
-        <Text style={styles.body}>{UI_TEXT.home.heroBody}</Text>
+        <Text style={[styles.title, isNarrow ? styles.titleNarrow : null]}>{UI_TEXT.onboarding.focusTitle}</Text>
+        <Text style={[styles.body, isNarrow ? styles.bodyNarrow : null]}>{UI_TEXT.home.heroBody}</Text>
       </View>
       <View style={styles.options}>
         {UI_TEXT.onboarding.focusOptions.map((option) => (
@@ -38,7 +40,7 @@ export default function FocusScreen(): JSX.Element {
           {UI_TEXT.common.continue}
         </Button>
       </View>
-    </View>
+    </ScrollView>
   );
 }
 
@@ -79,6 +81,10 @@ const styles = StyleSheet.create({
     lineHeight: 28,
     marginTop: 16,
     maxWidth: 680,
+  },
+  bodyNarrow: {
+    fontSize: 16,
+    lineHeight: 25,
   },
   kicker: {
     color: Colors.warm,
@@ -121,9 +127,16 @@ const styles = StyleSheet.create({
     paddingVertical: 46,
     width: "100%",
   },
+  panelNarrow: {
+    paddingHorizontal: 24,
+    paddingVertical: 30,
+  },
   screen: {
     backgroundColor: Colors.mist,
     flex: 1,
+  },
+  screenContent: {
+    flexGrow: 1,
     justifyContent: "center",
     padding: 24,
   },
@@ -140,6 +153,10 @@ const styles = StyleSheet.create({
     fontWeight: "900",
     lineHeight: 54,
     marginTop: 12,
+  },
+  titleNarrow: {
+    fontSize: 34,
+    lineHeight: 40,
   },
   unselectedOption: {
     backgroundColor: Colors.white,

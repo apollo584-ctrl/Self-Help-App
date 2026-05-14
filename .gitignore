@@ -65,6 +65,7 @@ desktop.ini
 .idea/
 
 # Media and generated exports - keep these out unless intentionally using Git LFS
+bloom-netlify-dist.zip
 *.mp4
 *.mov
 *.mkv

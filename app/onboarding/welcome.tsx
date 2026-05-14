@@ -1,15 +1,18 @@
 import { router } from "expo-router";
 import { Leaf } from "lucide-react-native";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 
 import { Colors } from "@/constants/colors";
 import { UI_TEXT } from "@/constants/content";
 
 /** Renders the first onboarding welcome step. */
 export default function WelcomeScreen(): JSX.Element {
+  const { width } = useWindowDimensions();
+  const isNarrow = width < 520;
+
   return (
-    <View style={styles.screen}>
-      <View style={styles.shell}>
+    <ScrollView style={styles.screen} contentContainerStyle={styles.screenContent}>
+      <View style={[styles.shell, isNarrow ? styles.shellNarrow : null]}>
         <View style={styles.brandRow}>
           <View style={styles.logo}>
             <Leaf color={Colors.white} size={24} />
@@ -19,20 +22,20 @@ export default function WelcomeScreen(): JSX.Element {
             <Text style={styles.brand}>{UI_TEXT.appName}</Text>
           </View>
         </View>
-        <View style={styles.hero}>
-          <Text style={styles.title}>{UI_TEXT.home.heroTitle}</Text>
-          <Text style={styles.body}>{UI_TEXT.onboarding.welcomeBody}</Text>
+        <View style={[styles.hero, isNarrow ? styles.heroNarrow : null]}>
+          <Text style={[styles.title, isNarrow ? styles.titleNarrow : null]}>{UI_TEXT.home.heroTitle}</Text>
+          <Text style={[styles.body, isNarrow ? styles.bodyNarrow : null]}>{UI_TEXT.onboarding.welcomeBody}</Text>
           <Pressable
             accessibilityLabel={UI_TEXT.common.continue}
             accessibilityRole="button"
             onPress={() => router.push("/onboarding/focus")}
-            style={styles.action}
+            style={[styles.action, isNarrow ? styles.actionNarrow : null]}
           >
             <Text style={styles.actionText}>{UI_TEXT.common.continue}</Text>
           </Pressable>
         </View>
       </View>
-    </View>
+    </ScrollView>
   );
 }
 
@@ -47,6 +50,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 28,
     paddingVertical: 14,
   },
+  actionNarrow: {
+    alignSelf: "stretch",
+  },
   actionText: {
     color: Colors.ink,
     fontSize: 16,
@@ -58,6 +64,10 @@ const styles = StyleSheet.create({
     lineHeight: 32,
     marginTop: 20,
     maxWidth: 680,
+  },
+  bodyNarrow: {
+    fontSize: 17,
+    lineHeight: 26,
   },
   brand: {
     color: Colors.white,
@@ -71,6 +81,9 @@ const styles = StyleSheet.create({
   },
   hero: {
     marginTop: 80,
+  },
+  heroNarrow: {
+    marginTop: 44,
   },
   kicker: {
     color: Colors.warm,
@@ -89,6 +102,9 @@ const styles = StyleSheet.create({
   screen: {
     backgroundColor: Colors.mist,
     flex: 1,
+  },
+  screenContent: {
+    flexGrow: 1,
     padding: 24,
   },
   shell: {
@@ -100,11 +116,18 @@ const styles = StyleSheet.create({
     padding: 42,
     width: "100%",
   },
+  shellNarrow: {
+    padding: 24,
+  },
   title: {
     color: Colors.white,
     fontSize: 72,
     fontWeight: "900",
     lineHeight: 78,
     maxWidth: 840,
+  },
+  titleNarrow: {
+    fontSize: 42,
+    lineHeight: 48,
   },
 });

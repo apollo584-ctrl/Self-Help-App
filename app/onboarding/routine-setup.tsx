@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { Bell } from "lucide-react-native";
-import { StyleSheet, Text, TextInput, View } from "react-native";
+import { ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 
 import { Button } from "@/components/ui/Button";
 import { Colors } from "@/constants/colors";
@@ -12,6 +12,8 @@ import { requestNotificationPermissions } from "@/utils/notifications";
 export default function RoutineSetupScreen(): JSX.Element {
   const profile = useUserStore((state) => state.profile);
   const updateProfile = useUserStore((state) => state.updateProfile);
+  const { width } = useWindowDimensions();
+  const isNarrow = width < 620;
 
   async function continueToFirstCheckIn(): Promise<void> {
     await requestNotificationPermissions();
@@ -19,16 +21,16 @@ export default function RoutineSetupScreen(): JSX.Element {
   }
 
   return (
-    <View style={styles.screen}>
-      <View style={styles.panel}>
+    <ScrollView style={styles.screen} contentContainerStyle={styles.screenContent}>
+      <View style={[styles.panel, isNarrow ? styles.panelNarrow : null]}>
         <View style={styles.iconBadge}>
           <Bell color={Colors.white} size={24} />
         </View>
         <Text style={styles.kicker}>{UI_TEXT.tabs.routine}</Text>
-        <Text style={styles.title}>{UI_TEXT.onboarding.routineTitle}</Text>
-        <Text style={styles.body}>{UI_TEXT.onboarding.notificationPrompt}</Text>
+        <Text style={[styles.title, isNarrow ? styles.titleNarrow : null]}>{UI_TEXT.onboarding.routineTitle}</Text>
+        <Text style={[styles.body, isNarrow ? styles.bodyNarrow : null]}>{UI_TEXT.onboarding.notificationPrompt}</Text>
       </View>
-      <View style={styles.form}>
+      <View style={[styles.form, isNarrow ? styles.formNarrow : null]}>
         <View style={styles.field}>
           <Text style={styles.label}>{UI_TEXT.profile.morningTime}</Text>
           <TextInput
@@ -57,7 +59,7 @@ export default function RoutineSetupScreen(): JSX.Element {
           {UI_TEXT.common.continue}
         </Button>
       </View>
-    </View>
+    </ScrollView>
   );
 }
 
@@ -73,6 +75,10 @@ const styles = StyleSheet.create({
     fontSize: 18,
     lineHeight: 28,
     marginTop: 16,
+  },
+  bodyNarrow: {
+    fontSize: 16,
+    lineHeight: 25,
   },
   field: {
     flex: 1,
@@ -92,6 +98,9 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.12,
     shadowRadius: 30,
     width: "100%",
+  },
+  formNarrow: {
+    flexDirection: "column",
   },
   iconBadge: {
     alignItems: "center",
@@ -129,9 +138,16 @@ const styles = StyleSheet.create({
     paddingVertical: 46,
     width: "100%",
   },
+  panelNarrow: {
+    paddingHorizontal: 24,
+    paddingVertical: 30,
+  },
   screen: {
     backgroundColor: Colors.mist,
     flex: 1,
+  },
+  screenContent: {
+    flexGrow: 1,
     justifyContent: "center",
     padding: 24,
   },
@@ -141,5 +157,9 @@ const styles = StyleSheet.create({
     fontWeight: "900",
     lineHeight: 54,
     marginTop: 12,
+  },
+  titleNarrow: {
+    fontSize: 34,
+    lineHeight: 40,
   },
 });

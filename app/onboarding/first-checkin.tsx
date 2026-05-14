@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { useState } from "react";
-import { StyleSheet, Text, TextInput, View } from "react-native";
+import { ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 
 import { Button } from "@/components/ui/Button";
 import { EmojiScale } from "@/components/ui/EmojiScale";
@@ -17,6 +17,8 @@ export default function FirstCheckInScreen(): JSX.Element {
   const [note, setNote] = useState<string>("");
   const addEntry = useMoodStore((state) => state.addEntry);
   const completeOnboarding = useUserStore((state) => state.completeOnboarding);
+  const { width } = useWindowDimensions();
+  const isNarrow = width < 620;
 
   function finishOnboarding(): void {
     if (score !== null) {
@@ -35,11 +37,11 @@ export default function FirstCheckInScreen(): JSX.Element {
   }
 
   return (
-    <View style={styles.screen}>
-      <View style={styles.panel}>
+    <ScrollView style={styles.screen} contentContainerStyle={styles.screenContent}>
+      <View style={[styles.panel, isNarrow ? styles.panelNarrow : null]}>
         <Text style={styles.kicker}>{UI_TEXT.tabs.mood}</Text>
-        <Text style={styles.title}>{UI_TEXT.onboarding.firstCheckInTitle}</Text>
-        <Text style={styles.body}>{UI_TEXT.onboarding.firstCheckInBody}</Text>
+        <Text style={[styles.title, isNarrow ? styles.titleNarrow : null]}>{UI_TEXT.onboarding.firstCheckInTitle}</Text>
+        <Text style={[styles.body, isNarrow ? styles.bodyNarrow : null]}>{UI_TEXT.onboarding.firstCheckInBody}</Text>
       </View>
       <View style={styles.card}>
         <EmojiScale selectedScore={score} onSelect={setScore} />
@@ -57,7 +59,7 @@ export default function FirstCheckInScreen(): JSX.Element {
           {UI_TEXT.common.complete}
         </Button>
       </View>
-    </View>
+    </ScrollView>
   );
 }
 
@@ -67,6 +69,10 @@ const styles = StyleSheet.create({
     fontSize: 18,
     lineHeight: 28,
     marginTop: 16,
+  },
+  bodyNarrow: {
+    fontSize: 16,
+    lineHeight: 25,
   },
   card: {
     alignSelf: "center",
@@ -105,9 +111,16 @@ const styles = StyleSheet.create({
     paddingVertical: 46,
     width: "100%",
   },
+  panelNarrow: {
+    paddingHorizontal: 24,
+    paddingVertical: 30,
+  },
   screen: {
     backgroundColor: Colors.mist,
     flex: 1,
+  },
+  screenContent: {
+    flexGrow: 1,
     justifyContent: "center",
     padding: 24,
   },
@@ -117,5 +130,9 @@ const styles = StyleSheet.create({
     fontWeight: "900",
     lineHeight: 54,
     marginTop: 12,
+  },
+  titleNarrow: {
+    fontSize: 34,
+    lineHeight: 40,
   },
 });

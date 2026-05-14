@@ -541,13 +541,26 @@ Use this section when the owner says: **"pick up where we left off"**.
 
 - A working Expo Router + TypeScript skeleton exists in this workspace.
 - Dependencies are installed with `package-lock.json` present.
-- Expo Web has been started successfully after removing the hanging NativeWind Metro wrapper. Latest working server was started on `http://localhost:8092`.
+- Expo Web has been started successfully after removing the hanging NativeWind Metro wrapper. Latest verified working server is running on `http://localhost:8092`.
+- Hosted web output is wired and verified. `C:\Program Files\nodejs\npx.cmd expo export -p web` succeeds and produces `dist/index.html`; the exported site preview at `http://localhost:4173` returned HTTP 200.
+- The website hosting helper files are present: `README.md`, `public/_redirects`, and `use-cases/04-hosted-web-build/`. The batch helpers now prefer `C:\Program Files\nodejs\node.exe`, `npm.cmd`, and `npx.cmd` when those exist.
 - The owner confirmed the cross-page visual refresh looks much better. Continue using the current modern Bloom theme: dark ink hero panels, warm accent CTAs, white cards, teal/warm/purple support tones, and concrete `StyleSheet` styling.
 - TypeScript currently passes with:
 
 ```powershell
 & 'C:\Program Files\nodejs\node.exe' '.\node_modules\typescript\bin\tsc' --noEmit
 ```
+
+- Jest now has focused utility tests and passes with:
+
+```powershell
+& 'C:\Program Files\nodejs\node.exe' '.\node_modules\jest\bin\jest.js' --runInBand
+```
+
+- The latest verified Expo Web server log includes `Web Bundled` and direct probes returned HTTP 200 for both `/` and the Expo Router web bundle.
+- The onboarding screens have been made mobile-safe for LAN phone testing: they now scroll on narrow viewports and reduce oversized hero text so the primary controls remain reachable.
+- Hosted web export support is implemented for Netlify-style static hosting. `npm run web:export` creates `dist/`, `public/_redirects` is copied into `dist/_redirects`, and `npm run web:preview` serves the exported build locally at `http://localhost:4173`.
+- Netlify GitHub auto-deploy config exists in `netlify.toml`. It runs `npm run web:export`, publishes `dist`, and includes SPA route fallback.
 
 ### Important Environment Notes
 
@@ -557,19 +570,22 @@ Use this section when the owner says: **"pick up where we left off"**.
 - Avoid adding new `className` styling until NativeWind is deliberately reintroduced and verified. New UI work should use `StyleSheet.create` consistently within each edited file.
 - `expo-sqlite` is installed, but it is not listed in `app.json` plugins right now because the Expo CLI hit an extensionless import issue under Node 24. Add it back once the SQLite implementation is wired and the runtime is verified.
 - `victory-native` is deferred in `TODO_DEPS.md` because its current peer resolution pulled Skia versions that conflict with Expo SDK 51 / React 18.
+- Starting or exporting Expo Web inside the sandbox can fail with `spawn EPERM` and blocked Expo worker/startup checks. Run `C:\Program Files\nodejs\npx.cmd expo start --web --host lan --port 8092 --clear` outside the sandbox when doing rendered QA or phone testing. Run `C:\Program Files\nodejs\npx.cmd expo export -p web` outside the sandbox for the hosted website build.
+- For phone testing, use the LAN URL printed by Expo, such as `http://192.168.0.224:8092`, and keep the PowerShell/Metro window open. If the app was already open on the phone before a mobile fix, refresh the phone browser tab.
+- Expo CLI in this workspace supports `expo export` but not `expo serve`; the hosted preview uses `use-cases/04-hosted-web-build/preview-dist.mjs`, a tiny Node static server with single-page-app fallback behavior.
 
 ### Review Findings To Address Next
 
-- Routine step completion is stored as persistent booleans and is not reset by date. A completed routine can still appear complete tomorrow unless daily reset/derived completion is implemented.
-- Profile export currently previews JSON in the app instead of producing a real offline JSON file.
+- Routine daily completion has been fixed by adding dated routine progress state and date-aware selectors/actions. Stale checked steps no longer count as complete on a new day.
+- Profile export now writes a real offline JSON export: browser builds trigger a JSON download, native builds write to the app document directory with `expo-file-system`.
 - Mood chart is currently a placeholder bar view; replace it with the pinned chart dependency plan after resolving compatible `victory-native` / Skia versions.
 - SQLite/Drizzle schema exists, but app data is still stored through Zustand + AsyncStorage. The local-first promise is partially represented but not fully implemented through SQLite yet.
 - Gratitude "On This Day" has been updated to require a prior year match.
 
 ### Suggested Next Session Order
 
-1. Fix routine daily reset/derived completion behavior.
-2. Implement real offline JSON export.
-3. Wire SQLite/Drizzle persistence behind stores.
-4. Revisit chart dependency pinning and replace the placeholder mood chart.
-5. Polish responsive spacing and mobile-specific layout after another browser/device pass.
+1. Wire SQLite/Drizzle persistence behind the mood, gratitude, routine, and profile stores.
+2. Revisit chart dependency pinning and replace the placeholder mood chart.
+3. Polish responsive spacing and mobile-specific layout after another browser/device pass.
+4. Push the local repository to GitHub, then connect the Netlify project to that GitHub repository for automatic deploys.
+5. Add native-device verification for the JSON export location/share behavior.

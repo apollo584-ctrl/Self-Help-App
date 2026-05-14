@@ -16,6 +16,7 @@ import { useUserStore } from "@/store/userStore";
 import type { MoodScore } from "@/types";
 import { getRoutineTypeForNow } from "@/utils/date";
 import { createId } from "@/utils/id";
+import { getLocalDateKey, getRoutineStepsForDate, isRoutineCompleteForDate } from "@/utils/routineProgress";
 import { calculateStreak } from "@/utils/streak";
 
 /** Renders the Bloom home dashboard. */
@@ -29,9 +30,14 @@ export default function HomeScreen(): JSX.Element {
   const completions = useRoutineStore((state) => state.completions);
   const morningSteps = useRoutineStore((state) => state.morningSteps);
   const eveningSteps = useRoutineStore((state) => state.eveningSteps);
+  const morningProgressDate = useRoutineStore((state) => state.morningProgressDate);
+  const eveningProgressDate = useRoutineStore((state) => state.eveningProgressDate);
   const routineType = getRoutineTypeForNow();
-  const routineSteps = routineType === "morning" ? morningSteps : eveningSteps;
-  const routineComplete = routineSteps.every((step) => step.completed);
+  const today = getLocalDateKey();
+  const routineBaseSteps = routineType === "morning" ? morningSteps : eveningSteps;
+  const routineProgressDate = routineType === "morning" ? morningProgressDate : eveningProgressDate;
+  const routineSteps = getRoutineStepsForDate(routineBaseSteps, routineProgressDate, today);
+  const routineComplete = isRoutineCompleteForDate(routineSteps, routineProgressDate, today);
   const routineCompletions = completions.filter((completion) => completion.routineType === routineType);
   const streak = calculateStreak(routineCompletions);
   const affirmation = useMemo(() => AFFIRMATIONS[new Date().getDate() % AFFIRMATIONS.length], []);

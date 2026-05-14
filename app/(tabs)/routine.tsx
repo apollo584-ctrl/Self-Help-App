@@ -10,6 +10,7 @@ import { UI_TEXT } from "@/constants/content";
 import { useRoutineStore } from "@/store/routineStore";
 import type { RoutineStep, RoutineType } from "@/types";
 import { createId } from "@/utils/id";
+import { getLocalDateKey, getRoutineStepsForDate } from "@/utils/routineProgress";
 import { calculateStreak } from "@/utils/streak";
 
 interface RoutineSectionProps {
@@ -29,11 +30,16 @@ export default function RoutineScreen(): JSX.Element {
   const [editMode, setEditMode] = useState<boolean>(false);
   const morningSteps = useRoutineStore((state) => state.morningSteps);
   const eveningSteps = useRoutineStore((state) => state.eveningSteps);
+  const morningProgressDate = useRoutineStore((state) => state.morningProgressDate);
+  const eveningProgressDate = useRoutineStore((state) => state.eveningProgressDate);
   const completions = useRoutineStore((state) => state.completions);
   const toggleStep = useRoutineStore((state) => state.toggleStep);
   const removeStep = useRoutineStore((state) => state.removeStep);
   const addStep = useRoutineStore((state) => state.addStep);
   const completeRoutine = useRoutineStore((state) => state.completeRoutine);
+  const today = getLocalDateKey();
+  const dailyMorningSteps = getRoutineStepsForDate(morningSteps, morningProgressDate, today);
+  const dailyEveningSteps = getRoutineStepsForDate(eveningSteps, eveningProgressDate, today);
 
   function createCustomStep(type: RoutineType): void {
     addStep(type, {
@@ -67,7 +73,7 @@ export default function RoutineScreen(): JSX.Element {
         onComplete={completeRoutine}
         onRemove={removeStep}
         onToggle={toggleStep}
-        steps={morningSteps}
+        steps={dailyMorningSteps}
         title={UI_TEXT.routine.morningTitle}
         type="morning"
       />
@@ -78,7 +84,7 @@ export default function RoutineScreen(): JSX.Element {
         onComplete={completeRoutine}
         onRemove={removeStep}
         onToggle={toggleStep}
-        steps={eveningSteps}
+        steps={dailyEveningSteps}
         title={UI_TEXT.routine.eveningTitle}
         type="evening"
       />

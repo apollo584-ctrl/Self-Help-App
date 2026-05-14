@@ -10,7 +10,7 @@ import { useGratitudeStore } from "@/store/gratitudeStore";
 import { useMoodStore } from "@/store/moodStore";
 import { useRoutineStore } from "@/store/routineStore";
 import { useUserStore } from "@/store/userStore";
-import { createLocalExport } from "@/utils/storage";
+import { writeLocalExport } from "@/utils/storage";
 import { calculateLongestStreak, calculateStreak } from "@/utils/streak";
 
 /** Renders profile, settings, and offline data export. */
@@ -21,6 +21,8 @@ export default function ProfileScreen(): JSX.Element {
   const gratitudeEntries = useGratitudeStore((state) => state.entries);
   const completions = useRoutineStore((state) => state.completions);
   const [exportPreview, setExportPreview] = useState<string>("");
+  const [exportStatus, setExportStatus] = useState<string>("");
+  const [isExporting, setIsExporting] = useState<boolean>(false);
   const currentStreak = calculateStreak(completions);
   const longestStreak = calculateLongestStreak(completions);
   const totalCheckIns = moodEntries.length + gratitudeEntries.length + completions.length;
@@ -28,16 +30,26 @@ export default function ProfileScreen(): JSX.Element {
   const eveningTime = profile.preferredEveningTime ?? "";
   const exportSummary = useMemo(() => exportPreview.slice(0, 600), [exportPreview]);
 
-  function exportData(): void {
-    setExportPreview(
-      createLocalExport({
+  async function exportData(): Promise<void> {
+    setIsExporting(true);
+    setExportStatus(UI_TEXT.profile.exportInProgress);
+
+    try {
+      const result = await writeLocalExport({
         exportedAt: new Date().toISOString(),
         profile,
         moodEntries,
         gratitudeEntries,
         routineCompletions: completions,
-      }),
-    );
+      });
+
+      setExportPreview(result.json);
+      setExportStatus(`${UI_TEXT.profile.exportSuccessPrefix} ${result.fileName}`);
+    } catch {
+      setExportStatus(UI_TEXT.profile.exportFailure);
+    } finally {
+      setIsExporting(false);
+    }
   }
 
   return (
@@ -102,10 +114,11 @@ export default function ProfileScreen(): JSX.Element {
       <View style={styles.card}>
         <Text style={styles.body}>{UI_TEXT.common.privacy}</Text>
         <View style={styles.exportButton}>
-          <Button accessibilityLabel={UI_TEXT.profile.exportData} onPress={exportData}>
-            {UI_TEXT.profile.exportData}
+          <Button accessibilityLabel={UI_TEXT.profile.exportData} disabled={isExporting} onPress={() => void exportData()}>
+            {isExporting ? UI_TEXT.profile.exportInProgress : UI_TEXT.profile.exportData}
           </Button>
         </View>
+        {exportStatus.length > 0 ? <Text style={styles.exportStatus}>{exportStatus}</Text> : null}
         {exportPreview.length > 0 ? <Text style={styles.exportPreview}>{exportSummary}</Text> : null}
       </View>
     </Page>
@@ -146,6 +159,12 @@ const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 18,
     marginTop: 16,
+  },
+  exportStatus: {
+    color: Colors.ink,
+    fontSize: 14,
+    fontWeight: "800",
+    marginTop: 14,
   },
   fieldLabel: {
     color: Colors.ink,
